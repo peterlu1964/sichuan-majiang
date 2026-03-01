@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四川麻将血战到底 - 学习助手</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B0000;
+            --primary-light: #B22222;
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --bg-dark: #0D0D0D;
+            --bg-card: #1A1A1A;
+            --bg-card-hover: #242424;
+            --text: #F5F5F5;
+            --text-muted: #A0A0A0;
+            --border: #333;
+            --shadow: rgba(139, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Noto Sans SC", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L35 25L55 30L35 35L30 55L25 35L5 30L25 25L30 5Z' fill='%238B0000' fill-opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: "Noto Serif SC", serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gold);
+        }
+
+        .hero h1 {
+            font-family: "Noto Serif SC", serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--text), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 span {
+            color: var(--primary-light);
+            -webkit-text-fill-color: var(--primary-light);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--text);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow);
+            border-color: var(--gold);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .mahjong-decor {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .mahjong-decor:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .mahjong-decor:nth-child(2) { top: 30%; right: 15%; animation-delay: 1s; }
+        .mahjong-decor:nth-child(3) { bottom: 25%; left: 20%; animation-delay: 2s; }
+        .mahjong-decor:nth-child(4) { bottom: 20%; right: 10%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: "Noto Serif SC", serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        .section-title .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1rem auto 0;
+        }
+
+        /* 介绍区域 */
+        .intro-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .intro-text h3 {
+            font-family: "Noto Serif SC", serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .intro-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .intro-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .intro-feature span {
+            font-size: 1.5rem;
+        }
+
+        .intro-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .intro-image .mahjong-tile {
+            width: 40px;
+            height: 56px;
+            font-size: 1rem;
+        }
+
+        /* 规则区域 */
+        .rules-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rule-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--gold));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(139, 0, 0, 0.2);
+        }
+
+        .rule-card:hover::before {
+            opacity: 1;
+        }
+
+        .rule-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-card h3 {
+            font-family: "Noto Serif SC", serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .rule-card ul {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        .rule-card li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .rule-card li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-size: 0.6rem;
+        }
+
+        /* 玩法区域 */
+        .howto-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(139, 0, 0, 0.1), transparent);
+        }
+
+        .howto-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .howto-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .howto-step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-family: "Noto Serif SC", serif;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 游戏区域 */
+        .game-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .game-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .game-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .game-info-item {
+            text-align: center;
+        }
+
+        .game-info-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .game-info-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .game-area {
+            display: grid;
+            grid-template-columns: 120px 1fr 120px;
+            grid-template-rows: auto 1fr auto;
+            gap: 1rem;
+            min-height: 500px;
+        }
+
+        /* 玩家位置 */
+        .player-top {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .player-bottom {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .player-left {
+            grid-column: 1;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .player-right {
+            grid-column: 3;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .player-center {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .player-info {
+            background: var(--bg-card-hover);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            text-align: center;
+            min-width: 100px;
+            transition: all 0.3s;
+        }
+
+        .player-info.active {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .player-info.hu {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+        }
+
+        .player-avatar {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .player-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .player-status {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .player-tiles {
+            display: flex;
+            gap: 4px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .player-tiles .mahjong-tile {
+            width: 24px;
+            height: 36px;
+            font-size: 0.7rem;
+        }
+
+        .player-tiles.facedown .mahjong-tile {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border: 1px solid #444;
+        }
+
+        .player-left .player-tiles .mahjong-tile {
+            writing-mode: horizontal-tb;
+            transform: rotate(90deg);
+        }
+
+        .player-right .player-tiles .mahjong-tile {
+            writing-mode: horizontal-tb;
+            transform: rotate(-90deg);
+        }
+
+        /* 中央区域 */
+        .center-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .pool-tiles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-width: 400px;
+            justify-content: center;
+            min-height: 60px;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        .pool-tiles .mahjong-tile {
+            width: 28px;
+            height: 40px;
+            font-size: 0.75rem;
+        }
+
+        .game-message {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-align: center;
+            min-height: 2rem;
+        }
+
+        .last-tile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .last-tile .mahjong-tile {
+            width: 28px;
+            height: 40px;
+            font-size: 0.75rem;
+        }
+
+        /* 操作按钮 */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .action-btn.huang {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .action-btn.gang {
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        .action-btn.peng {
+            background: #2563eb;
+            color: var(--text);
+        }
+
+        .action-btn.hu {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--gold);
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+        .action-btn.guo {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 牌型展示 */
+        .patterns-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(139, 0, 0, 0.1), transparent);
+        }
+
+        .patterns-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pattern-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .pattern-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pattern-name {
+            font-family: "Noto Serif SC", serif;
+            font-size: 1.3rem;
+            color: var(--text);
+        }
+
+        .pattern-fan {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--bg-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .pattern-tiles {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+            min-height: 60px;
+            align-items: center;
+        }
+
+        .mahjong-tile {
+            width: 32px;
+            height: 48px;
+            background: linear-gradient(145deg, #FAFAFA, #E8E8E8);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 
+                2px 2px 4px rgba(0,0,0,0.3),
+                inset -1px -1px 2px rgba(0,0,0,0.1);
+            position: relative;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            color: #1a1a1a;
+        }
+
+        .mahjong-tile.wan { color: #B22222; }
+        .mahjong-tile.tiao { color: #228B22; }
+        .mahjong-tile.tong { color: #4169E1; }
+        .mahjong-tile.zi { color: #1a1a1a; }
+
+        .mahjong-tile::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            height: 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 2px;
+        }
+
+        .pattern-desc {
+            margin-top: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 选择缺门 */
+        .choose-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .choose-section.active {
+            display: flex;
+        }
+
+        .choose-section h2 {
+            font-family: "Noto Serif SC", serif;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .choose-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .choose-btn {
+            padding: 1.5rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg-card);
+            color: var(--text);
+        }
+
+        .choose-btn:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .choose-btn.wan { border-color: #B22222; }
+        .choose-btn.tiao { border-color: #228B22; }
+        .choose-btn.tong { border-color: #4169E1; }
+
+        /* 详情弹窗 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid var(--gold);
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--gold);
+        }
+
+        .modal h3 {
+            font-family: "Noto Serif SC", serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal .fan-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg-dark);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-tiles {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-tiles .mahjong-tile {
+            width: 40px;
+            height: 56px;
+            font-size: 1.1rem;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer .footer-logo {
+            font-family: "Noto Serif SC", serif;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-area {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .player-top, .player-bottom, .player-left, .player-right, .player-center {
+                grid-column: 1;
+                grid-row: auto;
+            }
+
+            .mahjong-tile {
+                width: 28px;
+                height: 42px;
+                font-size: 0.8rem;
+            }
+
+            .modal-tiles .mahjong-tile {
+                width: 32px;
+                height: 48px;
+            }
+
+            .choose-buttons {
+                flex-direction: column;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🀄</span>
+                川麻血战
+            </a>
+            <ul class="nav-links">
+                <li><a href="#intro">游戏介绍</a></li>
+                <li><a href="#rules">规则</a></li>
+                <li><a href="#howto">玩法</a></li>
+                <li><a href="#game">试玩</a></li>
+                <li><a href="#patterns">牌型</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <span class="mahjong-decor">🀄</span>
+        <span class="mahjong-decor">🀐</span>
+        <span class="mahjong-decor">🀙</span>
+        <span class="mahjong-decor">🀄</span>
+        
+        <div class="hero-content">
+            <span class="hero-badge">四川麻将 · 血战到底</span>
+            <h1>学会<span>血战到底</span><br>成为牌桌高手</h1>
+            <p>详细讲解四川麻将血战到底的规则，演示各种胡牌牌型一人VS三智能机器人，让你轻松掌握川麻精髓</p>
+            <div class="hero-buttons">
+                <a href="#game" class="btn btn-primary">
+                    <span>🎮</span> 开始试玩
+                </a>
+                <a href="#rules" class="btn btn-secondary">
+                    <span>📖</span> 学习规则
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 介绍区域 -->
+    <section id="intro" class="intro-section">
+        <div class="section-title">
+            <h2>什么是四川麻将</h2>
+            <p>血战到底，起源于四川成都</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="intro-content">
+            <div class="intro-text">
+                <h3>川麻魅力</h3>
+                <p>四川麻将血战到底是四川地区最流行的麻将玩法，以其独特的"血战到底"机制著称——一家胡牌后牌局不结束，其他玩家继续作战，直到三家胡牌或流局。</p>
+                <p>它打法简单灵活，讲究技巧性强，是非常受欢迎的休闲竞技游戏。</p>
+                
+                <div class="intro-features">
+                    <div class="intro-feature">
+                        <span>🎴</span>
+                        <span>136张牌</span>
+                    </div>
+                    <div class="intro-feature">
+                        <span>⚔️</span>
+                        <span>血战到底</span>
+                    </div>
+                    <div class="intro-feature">
+                        <span>⚠️</span>
+                        <span>缺一门</span>
+                    </div>
+                    <div class="intro-feature">
+                        <span>🎯</span>
+                        <span>换三张</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="intro-image" id="introTiles">
+            </div>
+        </div>
+    </section>
+
+    <!-- 规则区域 -->
+    <section id="rules" class="rules-section">
+        <div class="section-title">
+            <h2>基本规则</h2>
+            <p>掌握核心规则是成为高手的第一步</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-icon">🎴</div>
+                <h3>牌型介绍</h3>
+                <ul>
+                    <li><strong>筒子</strong>：1-9每个9张，共36张</li>
+                    <li><strong>条子</strong>：1-9每个9张，共36张</li>
+                    <li><strong>万子</strong>：1-9每个9张，共36张</li>
+                    <li><strong>风牌</strong>：东南西北各4张，共16张</li>
+                    <li><strong>箭牌</strong>：中发白各4张，共12张</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">⚠️</div>
+                <h3>缺一门</h3>
+                <ul>
+                    <li>开局选缺：必须打缺一种花色</li>
+                    <li>听牌时：手中最多只能有两种花色</li>
+                    <li>未选缺：不能听牌也不能胡牌</li>
+                    <li>查花猪：未缺满三家需赔分</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">🔄</div>
+                <h3>换三张</h3>
+                <ul>
+                    <li>发牌后：每人选择3张牌</li>
+                    <li>与下家交换选定的牌</li>
+                    <li>增加游戏策略性</li>
+                    <li>利于组成好牌型</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">🎯</div>
+                <h3>听牌规则</h3>
+                <ul>
+                    <li>必须缺一门后才能听牌</li>
+                    <li>听牌后显示报听标识</li>
+                    <li>血战到底：听牌后仍可继续游戏</li>
+                    <li>首家听牌后其他家可抢杠胡</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">🏆</div>
+                <h3>胡牌方式</h3>
+                <ul>
+                    <li><strong>平胡</strong>：4组搭子+1对子</li>
+                    <li><strong>自摸</strong>：自己摸到胡牌张</li>
+                    <li><strong>点炮</strong>：其他家打出胡牌张</li>
+                    <li><strong>抢杠</strong>：杠牌补张被胡</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-icon">⚔️</div>
+                <h3>血战到底</h3>
+                <ul>
+                    <li>一家胡牌后牌局继续</li>
+                    <li>其他两家继续作战</li>
+                    <li>直至三家胡牌或流局</li>
+                    <li>最后胡牌者番数翻倍</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 玩法区域 -->
+    <section id="howto" class="howto-section">
+        <div class="howto-container">
+            <div class="section-title">
+                <h2>游戏玩法</h2>
+                <p>一步一步教你玩转四川麻将</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="howto-steps">
+                <div class="howto-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>洗牌发牌</h4>
+                        <p>四人坐好庄家东风位，庄家掷骰子确定起牌位置，每人抓13张牌，庄家14张。</p>
+                    </div>
+                </div>
+
+                <div class="howto-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>换三张</h4>
+                        <p>每人选择3张不需要的牌，与下家交换。优化自己的牌型组合。</p>
+                    </div>
+                </div>
+
+                <div class="howto-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>打缺一门</h4>
+                        <p>选择一种花色的牌打出去，确保手中只有两种花色。缺一门后才能听牌胡牌。</p>
+                    </div>
+                </div>
+
+                <div class="howto-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>摸打循环</h4>
+                        <p>轮流摸牌打牌，可以碰、杠牌。直至有玩家听牌并胡牌。</p>
+                    </div>
+                </div>
+
+                <div class="howto-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>血战到底</h4>
+                        <p>首家胡牌后牌局不结束，继续进行直至三家胡牌或流局。最后胡牌者番数翻倍。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏区域 -->
+    <section id="game" class="game-section">
+        <div class="section-title">
+            <h2>实战演示</h2>
+            <p>与三个智能机器人对战</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="game-container">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="game-info-item">
+                        <div class="game-info-label">圈</div>
+                        <div class="game-info-value" id="gameQuan">东</div>
+                    </div>
+                    <div class="game-info-item">
+                        <div class="game-info-label">局</div>
+                        <div class="game-info-value" id="gameJu">1</div>
+                    </div>
+                    <div class="game-info-item">
+                        <div class="game-info-label">剩余牌</div>
+                        <div class="game-info-value" id="gameLeft">60</div>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button class="btn btn-primary btn-small" onclick="startGame()">🔄 新游戏</button>
+                    <button class="btn btn-secondary btn-small" onclick="autoPlay()" id="autoBtn">⏩ 托管</button>
+                </div>
+            </div>
+
+            <div class="game-area" id="gameArea">
+                <!-- 玩家上方 -->
+                <div class="player-top">
+                    <div class="player-info" id="playerTop">
+                        <div class="player-avatar">🤖</div>
+                        <div class="player-name">电脑北家</div>
+                        <div class="player-status" id="statusTop"></div>
+                        <div class="player-tiles facedown" id="tilesTop"></div>
+                    </div>
+                </div>
+
+                <!-- 玩家左侧 -->
+                <div class="player-left">
+                    <div class="player-info" id="playerLeft">
+                        <div class="player-avatar">🤖</div>
+                        <div class="player-name">电脑西家</div>
+                        <div class="player-status" id="statusLeft"></div>
+                        <div class="player-tiles facedown" id="tilesLeft"></div>
+                    </div>
+                </div>
+
+                <!-- 中央区域 -->
+                <div class="player-center">
+                    <div class="center-area">
+                        <div class="game-message" id="gameMessage">点击"新游戏"开始</div>
+                        <div class="pool-tiles" id="poolTiles"></div>
+                        <div class="last-tile" id="lastTile"></div>
+                        <div class="action-buttons" id="actionButtons"></div>
+                    </div>
+                </div>
+
+                <!-- 玩家右侧 -->
+                <div class="player-right">
+                    <div class="player-info" id="playerRight">
+                        <div class="player-avatar">🤖</div>
+                        <div class="player-name">电脑东家</div>
+                        <div class="player-status" id="statusRight"></div>
+                        <div class="player-tiles facedown" id="tilesRight"></div>
+                    </div>
+                </div>
+
+                <!-- 玩家下方(自己) -->
+                <div class="player-bottom">
+                    <div class="player-info active" id="playerBottom">
+                        <div class="player-avatar">👤</div>
+                        <div class="player-name">你</div>
+                        <div class="player-status" id="statusBottom">等待选缺</div>
+                        <div class="player-tiles" id="tilesBottom"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 牌型区域 -->
+    <section id="patterns" class="patterns-section">
+        <div class="patterns-container">
+            <div class="section-title">
+                <h2>牌型展示</h2>
+                <p>点击卡片查看详细说明</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="patterns-grid" id="patternsGrid">
+            </div>
+        </div>
+    </section>
+
+    <!-- 选择缺门弹窗 -->
+    <div class="choose-section" id="chooseSection">
+        <h2>请选择要缺的牌</h2>
+        <div class="choose-buttons">
+            <button class="choose-btn wan" onclick="chooseMissing('wan')">筒子</button>
+            <button class="choose-btn tiao" onclick="chooseMissing('tiao')">条子</button>
+            <button class="choose-btn tong" onclick="chooseMissing('tong')">万子</button>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal" id="patternModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modalTitle">牌型名称</h3>
+            <span class="fan-badge" id="modalFan">X番</span>
+            <div class="modal-tiles" id="modalTiles"></div>
+            <p id="modalDesc">牌型描述</p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-logo">🀄 川麻血战到底</div>
+        <p>四川麻将血战到底学习助手 · 仅供学习娱乐使用</p>
+    </footer>
+
+    <script>
+        // 麻将牌数据
+        const ALL_TILES = [
+            '1s','2s','3s','4s','5s','6s','7s','8s','9s',
+            '1t','2t','3t','4t','5t','6t','7t','8t','9t',
+            '1w','2w','3w','4w','5w','6w','7w','8w','9w',
+            'dong','nan','xi','bei','zhong','fa','bai'
+        ];
+
+        const tileDisplay = {
+            "1w": "一萬", "2w": "二萬", "3w": "三萬", "4w": "四萬", "5w": "五萬",
+            "6w": "六萬", "7w": "七萬", "8w": "八萬", "9w": "九萬",
+            "1t": "一条", "2t": "二条", "3t": "三条", "4t": "四条", "5t": "五条",
+            "6t": "六条", "7t": "七条", "8t": "八条", "9t": "九条",
+            "1s": "一筒", "2s": "二筒", "3s": "三筒", "4s": "四筒", "5s": "五筒",
+            "6s": "六筒", "7s": "七筒", "8s": "八筒", "9s": "九筒",
+            "dong": "东", "nan": "南", "xi": "西", "bei": "北",
+            "zhong": "中", "fa": "发", "bai": "白"
+        };
+
+        const SUITS = {
+            'wan': 's',
+            'tiao': 't', 
+            'tong': 'w'
+        };
+
+        const SUIT_NAMES = {
+            'wan': '万子',
+            'tiao': '条子',
+            'tong': '筒子'
+        };
+
+        const PLAYERS = ['bottom', 'right', 'top', 'left'];
+        const PLAYER_NAMES = ['你', '电脑东家', '电脑北家', '电脑西家'];
+
+        let gameState = {
+            tiles: {},
+            missing: {},
+            currentPlayer: 0,
+            pool: [],
+            lastTile: null,
+            gameStarted: false,
+            phase: 'init',
+            autoPlay: false,
+            huPlayers: [],
+            canHu: false,
+            canGang: false,
+            canPeng: false
+        };
+
+        // 牌型数据
+        const patterns = [
+            {
+                name: "平胡", fan: "1番", fanNum: 1,
+                desc: "最基础的胡牌方式，由4组搭子（顺子或刻子）和1个对子组成。没有特殊番型时即为平胡。",
+                tiles: ["1w","2w","3w","5t","6t","7t","2t","3t","4t","8s","8s","8s","4w","4w"]
+            },
+            {
+                name: "对子胡", fan: "2番", fanNum: 2,
+                desc: "胡牌时包含一个嵌张（中间张）或边张。",
+                tiles: ["1s","2s","3s","5s","6s","7s","2w","3w","4w","9s","9s","9s","5w","5w"]
+            },
+            {
+                name: "碰碰胡", fan: "4番", fanNum: 4,
+                desc: "由4组刻子（碰牌）+1个对子组成。",
+                tiles: ["1s","1s","1s","5w","5w","5w","9s","9s","9s","dong","dong","dong","bai","bai"]
+            },
+            {
+                name: "清一色", fan: "6番", fanNum: 6,
+                desc: "胡牌时手中的牌全部是同一种花色。",
+                tiles: ["1w","2w","3w","4w","5w","6w","7w","8w","9w","1w","1w","1w","9w","9w"]
+            },
+            {
+                name: "七对", fan: "4番", fanNum: 4,
+                desc: "胡牌时由7个对子组成。",
+                tiles: ["1w","1w","3w","3w","5w","5w","7w","7w","9w","9w","dong","dong","bai","bai"]
+            },
+            {
+                name: "龙七对", fan: "8番", fanNum: 8,
+                desc: "七对的特殊形式，其中有一对是杠牌。",
+                tiles: ["1s","1s","1s","1s","3s","3s","5s","5s","7s","7s","9s","9s","dong","dong"]
+            },
+            {
+                name: "清碰", fan: "8番", fanNum: 8,
+                desc: "同时满足清一色和碰碰胡的条件。",
+                tiles: ["1t","1t","1t","3t","3t","3t","5t","5t","5t","7t","7t","7t","9t","9t"]
+            },
+            {
+                name: "字一色", fan: "8番", fanNum: 8,
+                desc: "胡牌时全部由风牌和箭牌组成。",
+                tiles: ["dong","dong","dong","nan","nan","nan","xi","xi","xi","bei","bei","bei","zhong","zhong"]
+            }
+        ];
+
+        // 初始化
+        function init() {
+            initIntroTiles();
+            initPatterns();
+        }
+
+        function initIntroTiles() {
+            const container = document.getElementById('introTiles');
+            const demoTiles = ['1s','2s','3s','4s','5s','6s','7s','8s','9s',
+                              'dong','nan','xi','bei','zhong','fa','bai'];
+            container.innerHTML = demoTiles.map(t => renderTile(t, 40, 56, 1)).join('');
+        }
+
+        function getTileClass(tile) {
+            if (tile.includes("w")) return "wan";
+            if (tile.includes("t")) return "tiao";
+            if (tile.includes("s")) return "tong";
+            return "zi";
+        }
+
+        function renderTile(tile, w = 32, h = 48, fs = 0.9) {
+            const display = tileDisplay[tile];
+            const tileClass = getTileClass(tile);
+            return `<div class="mahjong-tile ${tileClass}" style="width:${w}px;height:${h}px;font-size:${fs}rem">${display}</div>`;
+        }
+
+        function renderPatternCard(pattern, index) {
+            const card = document.createElement('div');
+            card.className = 'pattern-card';
+            card.onclick = () => openModal(index);
+            const tilesHtml = pattern.tiles.map(t => renderTile(t)).join('');
+            card.innerHTML = `
+                <div class="pattern-header">
+                    <span class="pattern-name">${pattern.name}</span>
+                    <span class="pattern-fan">${pattern.fan}</span>
+                </div>
+                <div class="pattern-tiles">${tilesHtml}</div>
+                <p class="pattern-desc">${pattern.desc.substring(0, 50)}...</p>
+            `;
+            return card;
+        }
+
+        function initPatterns() {
+            const grid = document.getElementById('patternsGrid');
+            patterns.forEach((pattern, index) => {
+                grid.appendChild(renderPatternCard(pattern, index));
+            });
+        }
+
+        // 游戏逻辑
+        function shuffleTiles() {
+            let tiles = [];
+            for (let i = 0; i < 4; i++) {
+                tiles = tiles.concat([...ALL_TILES]);
+            }
+            for (let i = tiles.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+            }
+            return tiles;
+        }
+
+        function startGame() {
+            gameState = {
+                tiles: {},
+                missing: {},
+                currentPlayer: 0,
+                pool: [],
+                lastTile: null,
+                gameStarted: true,
+                phase: 'deal',
+                autoPlay: false,
+                huPlayers: [],
+                canHu: false,
+                canGang: false,
+                canPeng: false
+            };
+
+            const allTiles = shuffleTiles();
+            let idx = 0;
+            for (let i = 0; i < 4; i++) {
+                gameState.tiles[PLAYERS[i]] = allTiles.slice(idx, idx + 13).sort();
+                idx += 13;
+            }
+            gameState.tiles.bottom.push(allTiles[idx]);
+            idx++;
+
+            gameState.remainingTiles = allTiles.slice(idx);
+
+            document.getElementById('gameJu').textContent = '1';
+            document.getElementById('gameLeft').textContent = gameState.remainingTiles.length;
+            document.getElementById('autoBtn').textContent = '⏩ 托管';
+            
+            updateAllPlayerDisplay();
+            showChooseMissing();
+        }
+
+        function showChooseMissing() {
+            document.getElementById('chooseSection').classList.add('active');
+            document.getElementById('gameMessage').textContent = '请选择要缺的牌';
+        }
+
+        function chooseMissing(suit) {
+            document.getElementById('chooseSection').classList.remove('active');
+            
+            for (let i = 0; i < 4; i++) {
+                gameState.missing[PLAYERS[i]] = suit;
+            }
+            
+            document.getElementById('statusBottom').textContent = '缺' + SUIT_NAMES[suit];
+            document.getElementById('gameMessage').textContent = '游戏开始，你的回合';
+            
+            gameState.phase = 'play';
+            renderBottomTiles();
+            showPlayerActions();
+        }
+
+        function updateAllPlayerDisplay() {
+            renderBottomTiles();
+            renderTopTiles();
+            renderLeftTiles();
+            renderRightTiles();
+            renderPool();
+            updateLastTile();
+        }
+
+        function renderBottomTiles() {
+            const container = document.getElementById('tilesBottom');
+            if (!gameState.tiles.bottom) return;
+            container.innerHTML = gameState.tiles.bottom.map(t => renderTile(t, 28, 42, 0.75)).join('');
+        }
+
+        function renderTopTiles() {
+            const container = document.getElementById('tilesTop');
+            const count = gameState.tiles.top ? gameState.tiles.top.length : 13;
+            container.innerHTML = Array(count).fill('<div class="mahjong-tile" style="width:24px;height:36px;background:linear-gradient(145deg,#2a2a2a,#1a1a1a);border:1px solid #444"></div>').join('');
+        }
+
+        function renderLeftTiles() {
+            const container = document.getElementById('tilesLeft');
+            const count = gameState.tiles.left ? gameState.tiles.left.length : 13;
+            container.innerHTML = Array(count).fill('<div class="mahjong-tile" style="width:24px;height:36px;background:linear-gradient(145deg,#2a2a2a,#1a1a1a);border:1px solid #444;transform:rotate(90deg)"></div>').join('');
+        }
+
+        function renderRightTiles() {
+            const container = document.getElementById('tilesRight');
+            const count = gameState.tiles.right ? gameState.tiles.right.length : 13;
+            container.innerHTML = Array(count).fill('<div class="mahjong-tile" style="width:24px;height:36px;background:linear-gradient(145deg,#2a2a2a,#1a1a1a);border:1px solid #444;transform:rotate(-90deg)"></div>').join('');
+        }
+
+        function renderPool() {
+            const container = document.getElementById('poolTiles');
+            container.innerHTML = gameState.pool.slice(-20).map(t => renderTile(t, 26, 38, 0.7)).join('');
+            document.getElementById('gameLeft').textContent = gameState.remainingTiles.length;
+        }
+
+        function updateLastTile() {
+            const container = document.getElementById('lastTile');
+            if (gameState.lastTile) {
+                container.innerHTML = `最后打出的牌: ${renderTile(gameState.lastTile, 26, 38, 0.7)}`;
+            } else {
+                container.innerHTML = '';
+            }
+        }
+
+        function showPlayerActions() {
+            const container = document.getElementById('actionButtons');
+            container.innerHTML = '';
+
+            if (gameState.phase === 'play' && gameState.currentPlayer === 0) {
+                const dropBtn = document.createElement('button');
+                dropBtn.className = 'action-btn huang';
+                dropBtn.textContent = '打出一张牌';
+                dropBtn.onclick = () => {
+                    if (gameState.autoPlay) {
+                        aiPlay();
+                    } else {
+                        container.innerHTML = '<p style="color:var(--text-muted)">点击手中的牌打出</p>';
+                    }
+                };
+                container.appendChild(dropBtn);
+
+                if (gameState.canHu) {
+                    const huBtn = document.createElement('button');
+                    huBtn.className = 'action-btn hu';
+                    huBtn.textContent = '🎉 胡牌';
+                    huBtn.onclick = () => hu(0);
+                    container.appendChild(huBtn);
+                }
+            }
+        }
+
+        // 点击打牌
+        document.addEventListener('click', function(e) {
+            if (!gameState.gameStarted || gameState.phase !== 'play' || gameState.currentPlayer !== 0) return;
+            
+            const tile = e.target.closest('.mahjong-tile');
+            if (tile && document.getElementById('tilesBottom').contains(tile)) {
+                const tiles = gameState.tiles.bottom;
+                const index = Array.from(tile.parentElement.children).indexOf(tile);
+                if (index >= 0 && index < tiles.length) {
+                    const droppedTile = tiles.splice(index, 1)[0];
+                    gameState.pool.push(droppedTile);
+                    gameState.lastTile = droppedTile;
+                    
+                    renderBottomTiles();
+                    renderPool();
+                    updateLastTile();
+                    
+                    endTurn();
+                }
+            }
+        });
+
+        function endTurn() {
+            gameState.canHu = false;
+            gameState.canGang = false;
+            gameState.canPeng = false;
+            
+            document.getElementById('actionButtons').innerHTML = '';
+            document.getElementById('playerBottom').classList.remove('active');
+            document.getElementById('playerTop').classList.remove('active');
+            document.getElementById('playerLeft').classList.remove('active');
+            document.getElementById('playerRight').classList.remove('active');
+
+            setTimeout(() => {
+                nextPlayer();
+            }, gameState.autoPlay ? 500 : 800);
+        }
+
+        function nextPlayer() {
+            gameState.currentPlayer = (gameState.currentPlayer + 1) % 4;
+            
+            if (gameState.huPlayers.includes(gameState.currentPlayer)) {
+                nextPlayer();
+                return;
+            }
+
+            if (gameState.remainingTiles.length <= 0) {
+                gameOver();
+                return;
+            }
+
+            const player = PLAYERS[gameState.currentPlayer];
+            const playerInfo = document.getElementById('player' + player.charAt(0).toUpperCase() + player.slice(1));
+            if (playerInfo) playerInfo.classList.add('active');
+
+            const newTile = gameState.remainingTiles.pop();
+            gameState.tiles[player].push(newTile);
+            gameState.lastTile = newTile;
+
+            updateAllPlayerDisplay();
+
+            if (gameState.currentPlayer === 0) {
+                document.getElementById('gameMessage').textContent = '你的回合，摸牌: ' + tileDisplay[newTile];
+                showPlayerActions();
+                
+                if (gameState.autoPlay) {
+                    setTimeout(aiPlay, 1000);
+                }
+            } else {
+                document.getElementById('gameMessage').textContent = PLAYER_NAMES[gameState.currentPlayer] + ' 摸牌';
+                setTimeout(() => aiPlay(), 1000);
+            }
+        }
+
+        function aiPlay() {
+            const player = PLAYERS[gameState.currentPlayer];
+            const tiles = gameState.tiles[player];
+            const missing = gameState.missing[player];
+            
+            let dropIndex = tiles.findIndex(t => {
+                const suit = getTileSuit(t);
+                return suit === missing;
+            });
+            
+            if (dropIndex === -1) {
+                dropIndex = Math.floor(Math.random() * tiles.length);
+            }
+            
+            const droppedTile = tiles.splice(dropIndex, 1)[0];
+            gameState.pool.push(droppedTile);
+            gameState.lastTile = droppedTile;
+            
+            updateAllPlayerDisplay();
+            
+            checkAllPlayersHu();
+            
+            if (!gameState.canHu) {
+                setTimeout(() => endTurn(), gameState.autoPlay ? 300 : 500);
+            } else {
+                if (gameState.currentPlayer === 0) {
+                    document.getElementById('gameMessage').textContent = '你可以胡牌！';
+                    showPlayerActions();
+                } else if (gameState.autoPlay) {
+                    setTimeout(() => {
+                        hu(gameState.currentPlayer);
+                    }, 500);
+                }
+            }
+        }
+
+        function getTileSuit(tile) {
+            if (tile.includes('w')) return 'wan';
+            if (tile.includes('t')) return 'tiao';
+            if (tile.includes('s')) return 'tong';
+            return 'zi';
+        }
+
+        function checkAllPlayersHu() {
+            gameState.canHu = false;
+            
+            for (let i = 0; i < 4; i++) {
+                if (i === gameState.currentPlayer) continue;
+                if (gameState.huPlayers.includes(i)) continue;
+                
+                const player = PLAYERS[i];
+                if (canHu(gameState.tiles[player], gameState.lastTile, gameState.missing[player])) {
+                    gameState.canHu = true;
+                    if (i !== 0) {
+                        const playerInfo = document.getElementById('player' + player.charAt(0).toUpperCase() + player.slice(1));
+                        playerInfo.classList.add('hu');
+                    }
+                }
+            }
+            
+            if (gameState.canHu && gameState.currentPlayer === 0) {
+                document.getElementById('gameMessage').textContent = '可以胡牌！';
+            }
+        }
+
+        function canHu(tiles, lastTile, missing) {
+            if (!tiles || tiles.length !== 14) return false;
+            
+            const allTiles = [...tiles, lastTile];
+            const suitCounts = { wan: 0, tiao: 0, tong: 0 };
+            
+            for (let t of allTiles) {
+                const suit = getTileSuit(t);
+                if (suit !== 'zi') {
+                    suitCounts[suit]++;
+                }
+            }
+            
+            for (let suit in suitCounts) {
+                if (suit !== missing && suitCounts[suit] > 0) {
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        function hu(playerIndex) {
+            gameState.huPlayers.push(playerIndex);
+            
+            const player = PLAYERS[playerIndex];
+            const playerInfo = document.getElementById('player' + player.charAt(0).toUpperCase() + player.slice(1));
+            playerInfo.classList.add('hu');
+            
+            const statusEl = document.getElementById('status' + player.charAt(0).toUpperCase() + player.slice(1));
+            if (statusEl) statusEl.textContent = '已胡牌';
+            
+            document.getElementById('gameMessage').textContent = PLAYER_NAMES[playerIndex] + ' 胡牌！';
+            
+            if (playerIndex === 0) {
+                document.getElementById('actionButtons').innerHTML = '<button class="action-btn hu">🎉 胡牌成功</button>';
+            }
+            
+            if (gameState.huPlayers.length >= 3) {
+                setTimeout(gameOver, 1000);
+            } else {
+                setTimeout(() => endTurn(), 1000);
+            }
+        }
+
+        function gameOver() {
+            gameState.gameStarted = false;
+            document.getElementById('gameMessage').textContent = '游戏结束！';
+            document.getElementById('actionButtons').innerHTML = '<button class="btn btn-primary" onclick="startGame()">🔄 再来一局</button>';
+        }
+
+        function autoPlay() {
+            gameState.autoPlay = !gameState.autoPlay;
+            document.getElementById('autoBtn').textContent = gameState.autoPlay ? '⏸ 停止托管' : '⏩ 托管';
+            
+            if (gameState.autoPlay && gameState.gameStarted && gameState.currentPlayer === 0) {
+                showPlayerActions();
+                setTimeout(aiPlay, 500);
+            }
+        }
+
+        function openModal(index) {
+            const pattern = patterns[index];
+            document.getElementById('modalTitle').textContent = pattern.name;
+            document.getElementById('modalFan').textContent = pattern.fan;
+            document.getElementById('modalDesc').textContent = pattern.desc;
+            document.getElementById('modalTiles').innerHTML = pattern.tiles.map(t => renderTile(t, 40, 56, 1.1)).join('');
+            document.getElementById('patternModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('patternModal').classList.remove('active');
+        }
+
+        document.getElementById('patternModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
